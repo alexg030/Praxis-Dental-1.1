@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>smile. | Zahnmedizin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     COLOR THEMES
+     ============================================ */
+  :root,
+  [data-theme="oat-indigo"] {
+    --accent: #C8C3FF;
+    --accent-deep: #6B63C7;
+    --warm: #FFF0E1;
+    --dark: #1C1A2E;
+    --dark-rgb: 28,26,46;
+    --text: #2A2740;
+    --text-mid: #5C5775;
+    --text-light: #8E89A3;
+    --surface: #FFFFFF;
+    --surface-alt: #FAF8F5;
+    --border: rgba(28,26,46,0.1);
+    --theme-name: "Oat / Indigo";
+  }
+
+  [data-theme="ink-sand-teal"] {
+    --accent: #3F524F;
+    --accent-deep: #2C3B39;
+    --warm: #F2F0EC;
+    --dark: #1E1E1E;
+    --dark-rgb: 30,30,30;
+    --text: #1E1E1E;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+    --surface: #FFFFFF;
+    --surface-alt: #F2F0EC;
+    --border: rgba(30,30,30,0.1);
+    --theme-name: "Ink / Sand / Teal";
+  }
+
+  [data-theme="navy-leather"] {
+    --accent: #846349;
+    --accent-deep: #6B4E37;
+    --warm: #F0EDE8;
+    --dark: #475160;
+    --dark-rgb: 71,81,96;
+    --text: #2D2D3A;
+    --text-mid: #5A5A6A;
+    --text-light: #8A8A96;
+    --surface: #FFFFFF;
+    --surface-alt: #F5F3F0;
+    --border: rgba(71,81,96,0.1);
+    --theme-name: "Navy / Leather";
+  }
+
+  [data-theme="white-tan-navy"] {
+    --accent: #C6B29A;
+    --accent-deep: #9E8B72;
+    --warm: #F7F5F2;
+    --dark: #475160;
+    --dark-rgb: 71,81,96;
+    --text: #333340;
+    --text-mid: #5C5C68;
+    --text-light: #8C8C96;
+    --surface: #FFFFFF;
+    --surface-alt: #F7F5F2;
+    --border: rgba(71,81,96,0.1);
+    --theme-name: "White / Tan / Navy";
+  }
+
+  /* ============================================
+     RESET
+     ============================================ */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    line-height: 1.65;
+    transition: background 0.4s, color 0.4s;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ============================================
+     COLOR SWITCHER
+     ============================================ */
+  .switcher-toggle {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 999;
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 12px 0 0 12px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transition: background 0.3s;
+  }
+  .switcher-toggle:hover { background: var(--accent-deep); }
+
+  .switcher-panel {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 320px;
+    height: 100%;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    z-index: 1000;
+    padding: 32px 24px;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -8px 0 30px rgba(0,0,0,0.08);
+    overflow-y: auto;
+  }
+  .switcher-panel.open { right: 0; }
+
+  .switcher-panel h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .switcher-panel .sub {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 28px;
+  }
+  .switcher-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .theme-option {
+    padding: 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .theme-option:hover { transform: translateX(-2px); }
+  .theme-option.active { border-color: var(--accent-deep); }
+  .theme-option .swatches {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .theme-option .swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .theme-option .info { font-size: 13px; font-weight: 500; }
+  .theme-option .info small { display: block; font-size: 11px; color: var(--text-light); font-weight: 400; }
+
+  /* ============================================
+     NAV
+     ============================================ */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s;
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--dark);
+    transition: color 0.3s;
+  }
+  .nav-logo span { color: var(--accent-deep); }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links li { position: relative; }
+  .nav-links > li > a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--text-mid);
+    transition: color 0.2s;
+    padding: 8px 0;
+    display: block;
+  }
+  .nav-links > li > a:hover { color: var(--accent-deep); }
+
+  /* dropdown */
+  .nav-links li .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 0;
+    min-width: 220px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    z-index: 10;
+  }
+  .nav-links li:hover .dropdown { display: block; }
+  .dropdown a {
+    display: block;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--text-mid);
+    transition: background 0.15s, color 0.15s;
+  }
+  .dropdown a:hover {
+    background: var(--warm);
+    color: var(--accent-deep);
+  }
+
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--dark);
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, transform 0.2s;
+  }
+  .nav-cta:hover {
+    background: var(--accent-deep);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  .nav-phone { font-size: 13px; font-weight: 500; color: var(--text-mid); }
+
+  /* ============================================
+     HERO SLIDER
+     ============================================ */
+  .hero {
+    margin-top: 70px;
+    position: relative;
+    height: clamp(450px, 75vh, 780px);
+    overflow: hidden;
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide img {
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(var(--dark-rgb),0.05) 0%, rgba(var(--dark-rgb),0.45) 100%);
+    z-index: 2;
+  }
+  .hero-content {
+    position: absolute;
+    bottom: clamp(36px, 7vw, 72px);
+    left: clamp(24px, 5vw, 60px);
+    z-index: 3;
+    max-width: 560px;
+  }
+  .hero-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6.5vw, 72px);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.08;
+  }
+  .hero-content h1 em { font-style: italic; color: var(--accent); }
+  .hero-content p {
+    font-size: clamp(14px, 1.3vw, 16px);
+    color: rgba(255,255,255,0.75);
+    margin-top: 14px;
+    max-width: 420px;
+  }
+  .hero-dots {
+    position: absolute;
+    bottom: 20px;
+    right: clamp(24px, 5vw, 60px);
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+  }
+  .hero-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .hero-dot.active { background: var(--accent); transform: scale(1.25); }
+
+  /* ============================================
+     WELCOME
+     ============================================ */
+  .welcome {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: clamp(64px, 9vw, 120px) clamp(20px, 4vw, 48px);
+  }
+  .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    margin-bottom: 14px;
+    transition: color 0.3s;
+  }
+  .heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4.5vw, 52px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--dark);
+    transition: color 0.3s;
+  }
+  .heading em { font-style: italic; color: var(--accent-deep); }
+  .body-text {
+    font-size: clamp(15px, 1.3vw, 17px);
+    line-height: 1.8;
+    color: var(--text-mid);
+    margin-top: 20px;
+    transition: color 0.3s;
+  }
+
+  /* ============================================
+     SPLIT SECTION (Image + Text)
+     ============================================ */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: clamp(380px, 55vw, 600px);
+  }
+  .split.reverse .s-img { order: 2; }
+  .split.reverse .s-txt { order: 1; }
+  .s-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .s-img img {
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .s-img:hover img { transform: scale(1.03); }
+  .s-txt {
+    display: flex;
+    align-items: center;
+    padding: clamp(32px, 5vw, 72px);
+    transition: background 0.4s;
+  }
+  .s-txt-inner { max-width: 440px; }
+  .s-txt .link {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    border-bottom: 1.5px solid var(--accent-deep);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .s-txt .link:hover { color: var(--dark); border-color: var(--dark); }
+  .bg-warm { background: var(--warm); }
+  .bg-accent { background: var(--accent); }
+  .bg-accent .heading,
+  .bg-accent .label,
+  .bg-accent .body-text,
+  .bg-accent .link { color: var(--dark); }
+
+  /* ============================================
+     GALLERY
+     ============================================ */
+  .gallery {
+    padding: clamp(64px, 9vw, 120px) clamp(20px, 4vw, 48px);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(12px, 1.5vw, 20px);
+  }
+  .gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+
+  /* wide items span 2 */
+  .gallery-item.wide {
+    grid-column: span 2;
+    aspect-ratio: 2/1;
+  }
+
+  /* ============================================
+     THEME IMAGE OVERLAYS
+     ============================================ */
+  .s-img::after,
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: color;
+    opacity: 0.15;
+    transition: background 0.5s ease, opacity 0.5s ease;
+    z-index: 1;
+  }
+
+  [data-theme="oat-indigo"] .s-img::after,
+  [data-theme="oat-indigo"] .gallery-item::after {
+    background: #C8C3FF;
+    opacity: 0.12;
+  }
+
+  [data-theme="ink-sand-teal"] .s-img::after,
+  [data-theme="ink-sand-teal"] .gallery-item::after {
+    background: #3F524F;
+    opacity: 0.18;
+  }
+
+  [data-theme="navy-leather"] .s-img::after,
+  [data-theme="navy-leather"] .gallery-item::after {
+    background: #846349;
+    opacity: 0.15;
+  }
+
+  [data-theme="white-tan-navy"] .s-img::after,
+  [data-theme="white-tan-navy"] .gallery-item::after {
+    background: #C6B29A;
+    opacity: 0.12;
+  }
+
+  /* ============================================
+     FAQ
+     ============================================ */
+  .faq {
+    background: var(--warm);
+    padding: clamp(64px, 9vw, 120px) clamp(20px, 4vw, 48px);
+    transition: background 0.4s;
+  }
+  .faq-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 22px 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(15px, 1.4vw, 17px);
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--accent-deep); }
+  .faq-q .icon {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--accent-deep);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-q.open .icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .faq-a.open {
+    max-height: 300px;
+    padding-bottom: 20px;
+  }
+  .faq-a p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-mid);
+  }
+
+  /* ============================================
+     CONTACT
+     ============================================ */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .contact-form-wrap {
+    padding: clamp(40px, 6vw, 80px);
+    display: flex;
+    align-items: center;
+  }
+  .contact-form {
+    width: 100%;
+    max-width: 420px;
+  }
+  .contact-form .heading { text-align: left; margin-bottom: 28px; }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.2s, background 0.3s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--accent-deep); }
+  textarea.form-input { min-height: 100px; resize: vertical; }
+  .form-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: var(--dark);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+  .form-btn:hover { background: var(--accent-deep); color: #fff; }
+
+  .contact-info {
+    background: var(--dark);
+    color: #fff;
+    padding: clamp(40px, 6vw, 80px);
+    display: flex;
+    align-items: center;
+    transition: background 0.4s;
+  }
+  .contact-info-inner { max-width: 400px; }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 300;
+    margin-bottom: 32px;
+    color: var(--warm);
+  }
+  .c-detail { margin-bottom: 20px; }
+  .c-detail .c-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .c-detail p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+  }
+
+  /* ============================================
+     FOOTER
+     ============================================ */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 32px clamp(20px, 4vw, 48px);
+    transition: background 0.4s;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ============================================
+     FADE IN
+     ============================================ */
+  .fi {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fi.v { opacity: 1; transform: translateY(0); }
+
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  @media (max-width: 900px) {
+    .nav-links, .nav-phone { display: none; }
+    .split { grid-template-columns: 1fr; }
+    .split.reverse .s-img { order: 1; }
+    .split.reverse .s-txt { order: 2; }
+    .s-img { aspect-ratio: 16/10; position: relative; }
+    .s-img img { position: relative; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item.wide { grid-column: span 2; }
+    .contact { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-theme="oat-indigo">
+
+<!-- ============================================
+     COLOR SWITCHER
+     ============================================ -->
+<button class="switcher-toggle" onclick="document.querySelector('.switcher-panel').classList.toggle('open')">Themes</button>
+
+<div class="switcher-panel">
+  <button class="switcher-close" onclick="this.parentElement.classList.remove('open')">&times;</button>
+  <h3>Color Theme</h3>
+  <p class="sub">Click to preview — swap branding instantly.</p>
+
+  <div class="theme-option active" onclick="setTheme('oat-indigo', this)">
+    <div class="swatches">
+      <div class="swatch" style="background:#FFF0E1;"></div>
+      <div class="swatch" style="background:#C8C3FF;"></div>
+      <div class="swatch" style="background:#1C1A2E;"></div>
+    </div>
+    <div class="info">Oat / Indigo<small>Warm & playful — pastel-forward</small></div>
+  </div>
+
+  <div class="theme-option" onclick="setTheme('ink-sand-teal', this)">
+    <div class="swatches">
+      <div class="swatch" style="background:#1E1E1E;"></div>
+      <div class="swatch" style="background:#F2F0EC;"></div>
+      <div class="swatch" style="background:#3F524F;"></div>
+    </div>
+    <div class="info">Ink / Sand / Teal<small>Earthy & grounded — organic luxury</small></div>
+  </div>
+
+  <div class="theme-option" onclick="setTheme('navy-leather', this)">
+    <div class="swatches">
+      <div class="swatch" style="background:#475160;"></div>
+      <div class="swatch" style="background:#846349;"></div>
+      <div class="swatch" style="background:#F0EDE8;"></div>
+    </div>
+    <div class="info">Navy / Leather<small>Masculine elegance — timeless trust</small></div>
+  </div>
+
+  <div class="theme-option" onclick="setTheme('white-tan-navy', this)">
+    <div class="swatches">
+      <div class="swatch" style="background:#FFFFFF; border: 1px solid #ddd;"></div>
+      <div class="swatch" style="background:#C6B29A;"></div>
+      <div class="swatch" style="background:#475160;"></div>
+    </div>
+    <div class="info">White / Tan / Navy<small>Understated & clean — quiet confidence</small></div>
+  </div>
+</div>
+
+<!-- ============================================
+     NAV
+     ============================================ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">smile<span>.</span></a>
+    <ul class="nav-links">
+      <li>
+        <a href="#treatments">Behandlungen</a>
+        <div class="dropdown">
+          <a href="#">Für Kinder</a>
+          <a href="#">Für Jugendliche</a>
+          <a href="#">Für Erwachsene</a>
+          <a href="#">Digitale Abformung</a>
+          <a href="#">Diagnostik</a>
+          <a href="#">Prävention & Prophylaxe</a>
+        </div>
+      </li>
+      <li>
+        <a href="#invisalign">Invisalign</a>
+        <div class="dropdown">
+          <a href="#">Unsichtbare Zahnspange</a>
+          <a href="#">Für Erwachsene</a>
+          <a href="#">Für Jugendliche</a>
+          <a href="#">Für Kinder</a>
+        </div>
+      </li>
+      <li>
+        <a href="#braces">Zahnspangen</a>
+        <div class="dropdown">
+          <a href="#">Lose Zahnspangen</a>
+          <a href="#">Feste Zahnspangen</a>
+          <a href="#">Keramik-Zahnspangen</a>
+          <a href="#">Lingualtechnik</a>
+        </div>
+      </li>
+      <li><a href="#gallery">Die Praxis</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-phone">030 123 456 78</span>
+      <button class="nav-cta">Online Termin</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero">
+  <div class="hero-slide active">
+    <img src="refs/b1ac1e45906d2c6e1dd781791a9b4966.jpg" alt="" data-slot="h1">
+  </div>
+  <div class="hero-slide">
+    <img src="refs/7ddf07dc9069c13330b7177ee2fe46de.jpg" alt="" data-slot="h2">
+  </div>
+  <div class="hero-slide">
+    <img src="refs/11b7b0f8b59a6efbe7e0f6b6c276f7d4.jpg" alt="" data-slot="h3">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Willkommen bei<br><em>smile.</em></h1>
+    <p>Ihre Zahnarztpraxis für Kinder, Jugendliche und Erwachsene — modern, einfühlsam und ganz nah bei Ihnen.</p>
+  </div>
+  <div class="hero-dots">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+  </div>
+</section>
+
+<!-- ============================================
+     WELCOME
+     ============================================ -->
+<div class="welcome fi">
+  <div class="label">Willkommen</div>
+  <h2 class="heading">Gerade Zähne. Gesundes Lächeln.<br><em>Für jedes Alter.</em></h2>
+  <p class="body-text">Ein schönes Lächeln ist Ausdruck von Lebensfreude und Selbstbewusstsein. Bei smile. kombinieren wir moderne Technologien, Fachkompetenz und Herzlichkeit, um jedem Patienten die bestmögliche Behandlung zu bieten. Wir behandeln Kinder, Jugendliche und Erwachsene mit höchster Sorgfalt.</p>
+</div>
+
+<!-- ============================================
+     TREATMENTS (Splits like biss-und-bogen)
+     ============================================ -->
+<section id="treatments">
+
+  <!-- Kieferorthopädie / Zahnmedizin -->
+  <div class="split fi">
+    <div class="s-img">
+      <img src="refs/6fa791f0971e581301e504d392f412a8.jpg" alt="Zahnmedizin" data-slot="s1">
+    </div>
+    <div class="s-txt bg-warm">
+      <div class="s-txt-inner">
+        <div class="label">Zahnmedizin</div>
+        <h2 class="heading">Gerade Zähne. Gesundes <em>Lächeln.</em></h2>
+        <p class="body-text">Unsere moderne Zahnmedizin bietet maßgeschneiderte Lösungen zur Korrektur von Zahn- und Kieferfehlstellungen — von der frühzeitigen Diagnostik über präzise digitale Abformungen bis zur Stabilisierung des Ergebnisses.</p>
+        <a href="#" class="link">Mehr erfahren →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lingualtechnik / Invisalign -->
+  <div class="split reverse fi" id="invisalign">
+    <div class="s-img">
+      <img src="refs/d4cd4b35e5cde1294f750d14180489ee.jpg" alt="Invisalign" data-slot="s2">
+    </div>
+    <div class="s-txt bg-accent">
+      <div class="s-txt-inner">
+        <div class="label">Invisalign</div>
+        <h2 class="heading">Transparente Schienen für Ihr <em>Lächeln</em></h2>
+        <p class="body-text">Invisalign bietet eine nahezu unsichtbare und komfortable Lösung zur Zahnkorrektur. Die transparenten, herausnehmbaren Schienen eignen sich für viele Zahnfehlstellungen und sind besonders ästhetisch.</p>
+        <a href="#" class="link">Mehr erfahren →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zahnspangen -->
+  <div class="split fi" id="braces">
+    <div class="s-img">
+      <img src="refs/078ddc9d469c1978a8363fd8c29e42b0.jpg" alt="Zahnspangen" data-slot="s3">
+    </div>
+    <div class="s-txt bg-warm">
+      <div class="s-txt-inner">
+        <div class="label">Zahnspangen</div>
+        <h2 class="heading">Individuelle Lösungen für Ihr schönstes <em>Lächeln</em></h2>
+        <p class="body-text">Zahnspangen sind die bewährte Methode zur Korrektur von Zahnfehlstellungen. Wir bieten ein breites Spektrum an modernen Zahnspangen — herausnehmbar, festsitzend, Keramik oder Lingualtechnik.</p>
+        <a href="#" class="link">Mehr erfahren →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kinder -->
+  <div class="split reverse fi">
+    <div class="s-img">
+      <img src="refs/5dc9659a111b60bfc6417d419ccc516a.jpg" alt="Kinderzahnheilkunde" data-slot="s4">
+    </div>
+    <div class="s-txt" style="background: var(--surface-alt);">
+      <div class="s-txt-inner">
+        <div class="label">Für die Kleinen</div>
+        <h2 class="heading">Kinder<em>lächeln</em></h2>
+        <p class="body-text">Vom ersten Milchzahn an sind uns unsere jüngsten Patienten besonders wichtig. Mit Geduld und Einfühlungsvermögen machen wir den Zahnarztbesuch zum positiven Erlebnis — für Kinder und Eltern.</p>
+        <a href="#" class="link">Mehr erfahren →</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================
+     GALLERY / IMPRESSIONEN
+     ============================================ -->
+<section class="gallery fi" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div class="label">Impressionen</div>
+      <h2 class="heading">Einblicke in unsere <em>Praxis</em></h2>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item wide">
+      <img src="refs/725444b14b97dc981bd326e0440bc5cb.jpg" alt="" data-slot="g1">
+    </div>
+    <div class="gallery-item">
+      <img src="refs/179ec39f03408c89af725524355b9d3d.jpg" alt="" data-slot="g2">
+    </div>
+    <div class="gallery-item">
+      <img src="refs/2351458fc93c6106b57a79accc0aa06a.jpg" alt="" data-slot="g3">
+    </div>
+    <div class="gallery-item">
+      <img src="refs/437a9081191c7e378f8d348fba6b26a8.jpg" alt="" data-slot="g4">
+    </div>
+    <div class="gallery-item">
+      <img src="refs/e047fee1ae79a19e125fb6b706c87a24.jpg" alt="" data-slot="g5">
+    </div>
+    <div class="gallery-item wide">
+      <img src="refs/24fc081929167ff3072558d15ec3b3f8.jpg" alt="" data-slot="g6">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FAQ
+     ============================================ -->
+<section class="faq fi" id="faq">
+  <div class="faq-inner">
+    <div class="label" style="text-align:center;">Häufige Fragen</div>
+    <h2 class="heading" style="text-align:center; margin-bottom:40px;">Antworten auf Ihre <em>Fragen</em></h2>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Braucht mein Kind eine Zahnspange? <span class="icon">+</span></button>
+      <div class="faq-a"><p>Die Entscheidung, ob Ihr Kind eine kieferorthopädische Behandlung benötigt, ist nur nach einer eingehenden Untersuchung in unserer Praxis möglich. Hinweise gibt oft der Kinderzahnarzt.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Wie lange dauert eine Behandlung? <span class="icon">+</span></button>
+      <div class="faq-a"><p>Die Dauer variiert je nach individuellen Bedürfnissen — in der Regel dauert eine Behandlung zwischen 1 und 3 Jahren.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Wer übernimmt die Kosten? <span class="icon">+</span></button>
+      <div class="faq-a"><p>Die gesetzlichen Krankenkassen übernehmen die Kosten ab einem gewissen Schweregrad. Bei privaten Versicherungen hängt die Erstattung vom Vertrag ab. Wir bieten auf Wunsch flexible Ratenzahlung.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Welche Arten von Zahnspangen gibt es? <span class="icon">+</span></button>
+      <div class="faq-a"><p>Es gibt feste Zahnspangen (Brackets), lose Zahnspangen, durchsichtige Aligner (Invisalign) und die Lingualtechnik (innenliegende Zahnspange).</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Sind Zahnspangen schmerzhaft? <span class="icon">+</span></button>
+      <div class="faq-a"><p>Es kann in den ersten Tagen nach dem Einsetzen und nach Anpassungen zu leichten Druckschmerzen kommen, die aber schnell nachlassen.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Kann ich mit einer Zahnspange Sport treiben? <span class="icon">+</span></button>
+      <div class="faq-a"><p>Ja, bei gewissen Sportarten empfehlen wir einen Mundschutz, um Zähne und Zahnspange zu schützen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CONTACT
+     ============================================ -->
+<section class="contact fi" id="contact">
+  <div class="contact-form-wrap">
+    <div class="contact-form">
+      <h2 class="heading">Schreiben Sie <em>uns</em></h2>
+      <div style="height: 28px;"></div>
+      <div class="form-row">
+        <input type="text" class="form-input" placeholder="Vorname">
+        <input type="text" class="form-input" placeholder="Nachname">
+      </div>
+      <div class="form-row full">
+        <input type="email" class="form-input" placeholder="E-Mail">
+      </div>
+      <div class="form-row full">
+        <textarea class="form-input" placeholder="Ihre Nachricht"></textarea>
+      </div>
+      <button class="form-btn">Nachricht senden</button>
+    </div>
+  </div>
+  <div class="contact-info">
+    <div class="contact-info-inner">
+      <h3>Wir freuen uns<br>auf Ihr <em style="font-style:italic; color:var(--accent);">Lächeln.</em></h3>
+      <div class="c-detail">
+        <div class="c-label">Adresse</div>
+        <p>Musterstraße 18<br>12345 Berlin</p>
+      </div>
+      <div class="c-detail">
+        <div class="c-label">Telefon</div>
+        <p>030 123 456 78</p>
+      </div>
+      <div class="c-detail">
+        <div class="c-label">E-Mail</div>
+        <p>praxis@smile.dental</p>
+      </div>
+      <div class="c-detail">
+        <div class="c-label">Öffnungszeiten</div>
+        <p>Mo – Do: 08:30 – 18:00 Uhr<br>Fr: 09:00 – 12:00 Uhr</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">smile.</div>
+    <ul class="footer-links">
+      <li><a href="#">Impressum</a></li>
+      <li><a href="#">Datenschutz</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Bewerten Sie uns</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 smile. Zahnmedizin</div>
+  </div>
+</footer>
+
+<!-- ============================================
+     SCRIPTS
+     ============================================ -->
+<script>
+  // Scroll fade
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('v'); });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  // Hero slideshow
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  let cur = 0;
+  let autoSlide = setInterval(nextSlide, 5000);
+
+  function nextSlide() {
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+  }
+
+  function goSlide(i) {
+    clearInterval(autoSlide);
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+    autoSlide = setInterval(nextSlide, 5000);
+  }
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  // All ref images — theme change cycles through these so every theme shows a different set
+  const REF_IMAGES = [
+    'refs/078ddc9d469c1978a8363fd8c29e42b0.jpg',
+    'refs/11b7b0f8b59a6efbe7e0f6b6c276f7d4.jpg',
+    'refs/179ec39f03408c89af725524355b9d3d.jpg',
+    'refs/2351458fc93c6106b57a79accc0aa06a.jpg',
+    'refs/24fc081929167ff3072558d15ec3b3f8.jpg',
+    'refs/417d76f929b3c96e74477aba9da99bec.jpg',
+    'refs/437a9081191c7e378f8d348fba6b26a8.jpg',
+    'refs/5dc9659a111b60bfc6417d419ccc516a.jpg',
+    'refs/6fa791f0971e581301e504d392f412a8.jpg',
+    'refs/725444b14b97dc981bd326e0440bc5cb.jpg',
+    'refs/7ddf07dc9069c13330b7177ee2fe46de.jpg',
+    'refs/b1ac1e45906d2c6e1dd781791a9b4966.jpg',
+    'refs/d4cd4b35e5cde1294f750d14180489ee.jpg',
+    'refs/e047fee1ae79a19e125fb6b706c87a24.jpg'
+  ];
+
+  // Slots in page order: hero 1–3, split 1–4, gallery 1–6 (13 slots → we cycle through all 14 refs by theme)
+  const IMAGE_SLOTS = ['h1','h2','h3','s1','s2','s3','s4','g1','g2','g3','g4','g5','g6'];
+
+  // Default object-position per slot type for consistent scaling (hero/split wide = center top, gallery mix)
+  const SLOT_POSITIONS = {
+    h1: 'center top', h2: 'center top', h3: 'center top',
+    s1: 'center', s2: 'center', s3: 'center', s4: 'center',
+    g1: 'center', g2: 'center', g3: 'center', g4: 'center', g5: 'center', g6: 'center'
+  };
+
+  const THEME_ORDER = ['oat-indigo','ink-sand-teal','navy-leather','white-tan-navy'];
+
+  function getImageSetForTheme(theme) {
+    const themeIndex = THEME_ORDER.indexOf(theme);
+    if (themeIndex === -1) return null;
+    const set = {};
+    IMAGE_SLOTS.forEach((slot, i) => {
+      const refIndex = (themeIndex * 4 + i) % REF_IMAGES.length;
+      set[slot] = { src: REF_IMAGES[refIndex], pos: SLOT_POSITIONS[slot] || 'center' };
+    });
+    return set;
+  }
+
+  function setTheme(theme, el) {
+    document.body.setAttribute('data-theme', theme);
+    document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
+    if (el) el.classList.add('active');
+
+    const set = getImageSetForTheme(theme);
+    if (set) {
+      document.querySelectorAll('[data-slot]').forEach(img => {
+        const slot = img.dataset.slot;
+        if (set[slot]) {
+          img.src = set[slot].src;
+          img.style.objectPosition = set[slot].pos;
+        }
+      });
+      goSlide(0);
+    }
+  }
+
+  // Apply initial theme on load so all refs + scaling are correct from first paint
+  document.addEventListener('DOMContentLoaded', function() {
+    setTheme(document.body.getAttribute('data-theme') || 'oat-indigo', document.querySelector('.theme-option.active'));
+  });
+</script>
+
+</body>
+</html>
